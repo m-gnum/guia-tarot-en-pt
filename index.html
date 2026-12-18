@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarot: Card Meanings and Advice by Situation</title>
+<meta name="claude:search" content="A bilingual (English and Brazilian Portuguese) tarot reference for the Waite-Smith deck. Browse the 22 Major Arcana and 56 Minor Arcana by description, archetype, number and suit, and advice for challenges, love, money and work. Tabbed layout with filterable tables, detail panels and a card gallery in purple and orange. Also called a tarot cheat sheet or card guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f5f8; --surface:#ffffff; --sunk:#edebf1; --line:#d9d5e0; --fg:#201a2b; --muted:#645d72;
+  --accent:#8a55c8; --accent-soft:#f0e8fa; --on-accent:#fff;
+  --warm:#c75a0a; --warm-soft:#fdebdb;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#16121d; --surface:#1e1927; --sunk:#14101a; --line:#342c42; --fg:#ece8f2; --muted:#a49cb3;
+  --accent:#c9aaf4; --accent-soft:#33264a; --on-accent:#16121d; --warm:#f59a52; --warm-soft:#3b2512; color-scheme:dark}
+#ctl{margin-left:auto;display:flex;align-items:center;gap:8px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header.top{background:var(--surface);border-bottom:3px solid var(--warm);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.me{display:flex;align-items:center;gap:12px}
+.me img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:block}
+.brand{font:700 17px/1.2 var(--f-display);letter-spacing:.01em}
+.brand small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:6px;font-weight:500}
+nav.tabs a:hover{background:var(--sunk)}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+main .wrap{padding-block:20px 48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:28px;line-height:1.15} h2{font-size:20px} h3{font-size:16px}
+.lead{max-width:76ch;color:var(--muted);margin:6px 0 0}
+.muted{color:var(--muted)} .note{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;gap:16px}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.stat b{display:block;font:600 30px/1.1 var(--f-display);color:var(--accent)}
+.stat:nth-child(even) b{color:var(--warm)}
+.stat span{color:var(--muted);font-size:13px}
+section{display:grid;gap:16px;margin-top:24px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:500}
+.tag.w{background:var(--warm-soft);color:var(--warm)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.filters label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
+input[type=search],select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+input[type=search]{width:min(320px,100%)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:6px 10px}
+button.primary{background:var(--warm);border-color:var(--warm);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#lang b{color:var(--warm)}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.tablebox{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--sunk);font-size:12px;color:var(--muted);font-weight:600;z-index:1}
+tbody tr{cursor:pointer} tbody tr:hover,tbody tr[aria-selected="true"]{background:var(--accent-soft)}
+td.num{font:600 15px var(--f-display);color:var(--warm);width:48px}
+td.nm{font-weight:600;white-space:nowrap}
+.detail{position:sticky;top:84px}
+.dhead{display:flex;gap:14px;align-items:flex-start}
+.dhead img{height:150px;width:auto;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.detail dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:14px 0 0}
+.detail dt{color:var(--muted);font-size:12px;padding-top:2px} .detail dd{margin:0;min-width:0}
+#suits{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){#suits{grid-template-columns:1fr}}
+.suitcard{border-top:4px solid var(--accent)}
+.suitcard.s1{border-top-color:var(--warm)}
+.suitcard h3{display:flex;justify-content:space-between;gap:8px}
+.suitcard p{margin:8px 0 0}
+.trivia{margin-top:24px;border-left:4px solid var(--warm)}
+.trivia p,.trivia ul{margin:8px 0 0;max-width:90ch}
+.trivia ul{padding-left:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.gallery figure{margin:0;text-align:center}
+.gallery button{padding:6px;width:100%;background:var(--surface)}
+.gallery img{width:100%;height:auto;aspect-ratio:3/5;object-fit:contain;border-radius:4px;display:block}
+.gallery figcaption{font-size:12px;margin-top:4px;color:var(--muted)}
+.gallery h2{grid-column:1/-1;margin-top:10px}
+dialog{border:0;border-radius:10px;padding:12px;background:var(--surface);color:var(--fg);max-width:min(92vw,420px)}
+dialog::backdrop{background:rgba(20,10,30,.7)}
+dialog img{max-height:78vh;max-width:100%;display:block;margin:0 auto;border-radius:6px}
+dialog p{text-align:center;margin:8px 0 0;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="me"><img src="img/avatar.jpg" alt="" width="44" height="44">
+    <div class="brand">Tarot Guide<small id="sub"></small></div></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="ctl"><button type="button" id="lang"></button><button type="button" id="theme"></button></div>
+</div></header>
+
+<main><div class="wrap" id="app"></div></main>
+<dialog id="zoom"><img alt=""><p></p></dialog>
+
+<script>
+/* ---------- UI strings ---------- */
+const TXT={
+en:{
+ title:"Tarot: Card Meanings and Advice by Situation",
+ brand:"Tarot Guide", sub:"Card meanings and advice by situation · Waite-Smith deck",
+ tabs:{"overview":"Overview","major-description":"Major · Description","major-situation":"Major · By Situation","major-archetypes":"Major · Archetypes","minor-numbers":"Minor · Number/Suit","minor-situation":"Minor · By Situation","visuals":"Card Visuals"},
+ langAria:"Switch language", themeAria:"Switch between light and dark mode", light:"☀️ Light", dark:"🌙 Dark",
+ sections:"Sections", tabsH:"Tabs",
+ ovLead:"A reference for all 78 cards of the classic Waite-Smith deck: what each card means, how to read it in four life situations, and what it looks like. Each tab of the original spreadsheet is a section above.",
+ stat:["Major Arcana","Minor Arcana","suits · Fire, Water, Air, Earth","situations per card"],
+ draw:"Draw a card", again:"Draw again",
+ sit:[["challenge","Challenges"],["love","Love"],["money","Money"],["work","Work"]],
+ search:"Search", ph:"Type a card or keyword", all:"All", clear:"Clear", count:(a,b)=>`${a} of ${b} cards`,
+ card:"Card", suit:"Suit", number:"Number", kw:"Keywords", challenges:"Challenges", desc:"Description",
+ archetype:"Archetype", task:"Task", objective:"Objective", risk:"Risk", intimate:"Intimate disposition",
+ cardAlt:n=>`${n} card`, of:"of", viewCard:"View card", generalMeaning:"General meaning",
+ mdTitle:"Major Arcana: Card Description", mdLead:"The 22 cards from 0 to 21 that tell the Hero's Journey. Keywords to remember, and the meaning drawn from each card's illustration.",
+ msTitle:"Major Arcana: By Situation", msLead:"How to read each card when facing a challenge, in love, with money and at work.",
+ maTitle:"Major Arcana: Archetypes", maLead:"Each card as a figure with a task, an objective, a risk and an intimate disposition.",
+ mnTitle:"Minor Arcana: Number and Suit", mnLead:"Pick a number or court card to see its general meaning and how it plays out in each suit.",
+ mnsTitle:"Minor Arcana: By Situation", mnsLead:"The same four situations for all 56 numbered and court cards. Filter by suit or number.",
+ vTitle:"Card Visuals", vLead:"The classic Waite-Smith deck, one of the first mass-printed decks with illustrations for both arcanas, since 1909. Click a card to enlarge.",
+ vMajor:"Major Arcana", vSuit:n=>`Suit of ${n}`,
+ trivia:"Trivia", readMore:"Read more:", wiki:"(Wikipedia)", loadErr:"Could not load the data files.",
+ triviaMajor:`<h2 style="margin-top:6px">Strength and Justice: which one is 8 and which is 11?</h2>
+   <p>In the older Tarot de Marseille order, <b>Justice is VIII</b> and <b>Strength is XI</b>. The Golden Dawn swapped them so the cards would line up with the zodiac (Strength with Leo, Justice with Libra), and Waite followed it in the 1909 Rider-Waite-Smith deck. That is why this guide, like most modern decks, has <b>Strength at 8</b> and <b>Justice at 11</b>.</p>
+   <p>Many tarologists treat the two as interchangeable: neither position is more "correct", so use whichever your deck follows. Crowley's Thoth deck went back to the older order (Adjustment VIII, Lust XI). Sources disagree on who first proposed the swap, so take the exact origin as contested.</p>`,
+ triviaMinor:`<h2 style="margin-top:6px">The court cards as a family</h2>
+   <p>The four person cards of each suit are often read as four stages of life, or as four members of a family. The most common reading, in the Waite-Smith naming:</p>
+   <ul><li><b>Page / Jack / Princess:</b> the child (daughter or son). Curious, a student and messenger, still learning the suit's element.</li>
+    <li><b>Knight / Prince:</b> the young adult (son). Driven and in motion, chasing a quest, and sometimes impulsive.</li>
+    <li><b>Queen:</b> the mother. Masters the suit's element inwardly: nurturing, intuitive, receptive.</li>
+    <li><b>King:</b> the father. Masters it outwardly: authority, control and responsibility.</li></ul>
+   <p>Not every system agrees. Crowley's Thoth deck renames the court as <b>Knight, Queen, Prince, Princess</b> and maps them to <b>father, mother, son, daughter</b>, so the Knight is the father there, not the son. Other decks rename the ranks entirely. There is no single "correct" set of archetypes, and most of this framing comes from modern commentary rather than a primary text.</p>`,
+ linksMajor:[["Strength","https://en.wikipedia.org/wiki/Strength_(tarot_card)"],["Justice","https://en.wikipedia.org/wiki/Justice_(tarot_card)"]],
+ linksMinor:[["Court Cards in Tarot (Corax)","https://corax.com/tarot/court.html"],["The court cards (Thelemistas)","https://qbl.thelemistas.org/en/Tarot/Court_Cards"]]
+},
+pt:{
+ title:"Tarô: Significados das Cartas e Conselhos por Situação",
+ brand:"Guia de Tarô", sub:"Significados das cartas e conselhos por situação · Baralho Waite-Smith",
+ tabs:{"overview":"Início","major-description":"Maiores · Descrição","major-situation":"Maiores · Por situação","major-archetypes":"Maiores · Arquétipos","minor-numbers":"Menores · Número/Naipe","minor-situation":"Menores · Por situação","visuals":"Visual das cartas"},
+ langAria:"Trocar idioma", themeAria:"Alternar entre modo claro e escuro", light:"☀️ Claro", dark:"🌙 Escuro",
+ sections:"Seções", tabsH:"Abas",
+ ovLead:"Uma referência para as 78 cartas do clássico baralho Waite-Smith: o que cada carta significa, como interpretá-la em quatro situações da vida e como ela é. Cada aba da planilha original é uma seção acima.",
+ stat:["Arcanos Maiores","Arcanos Menores","naipes · Fogo, Água, Ar, Terra","situações por carta"],
+ draw:"Sorteie uma carta", again:"Sortear de novo",
+ sit:[["challenge","Desafios"],["love","Amor"],["money","Dinheiro"],["work","Trabalho"]],
+ search:"Buscar", ph:"Digite uma carta ou palavra-chave", all:"Todos", clear:"Limpar", count:(a,b)=>`${a} de ${b} cartas`,
+ card:"Carta", suit:"Naipe", number:"Número", kw:"Palavras-chave", challenges:"Desafios", desc:"Descrição",
+ archetype:"Arquétipo", task:"Tarefa", objective:"Objetivo", risk:"Risco", intimate:"Disposição íntima",
+ cardAlt:n=>`Carta ${n}`, of:"de", viewCard:"Ver carta", generalMeaning:"Significado geral",
+ mdTitle:"Arcanos Maiores: Descrição das Cartas", mdLead:"As 22 cartas de 0 a 21 que contam a Jornada do Herói. Palavras-chave para lembrar e o significado extraído da ilustração de cada carta.",
+ msTitle:"Arcanos Maiores: Por Situação", msLead:"Como interpretar cada carta diante de um desafio, no amor, no dinheiro e no trabalho.",
+ maTitle:"Arcanos Maiores: Arquétipos", maLead:"Cada carta como uma figura com uma tarefa, um objetivo, um risco e uma disposição íntima.",
+ mnTitle:"Arcanos Menores: Número e Naipe", mnLead:"Escolha um número ou uma figura da corte para ver seu significado geral e como ele se manifesta em cada naipe.",
+ mnsTitle:"Arcanos Menores: Por Situação", mnsLead:"As mesmas quatro situações para as 56 cartas numeradas e da corte. Filtre por naipe ou número.",
+ vTitle:"Visual das Cartas", vLead:"O clássico baralho Waite-Smith, um dos primeiros baralhos impressos em massa com ilustrações em ambos os arcanos, desde 1909. Clique em uma carta para ampliar.",
+ vMajor:"Arcanos Maiores", vSuit:n=>`Naipe de ${n}`,
+ trivia:"Curiosidade", readMore:"Saiba mais:", wiki:"(Wikipédia, em inglês)", loadErr:"Não foi possível carregar os arquivos de dados.",
+ triviaMajor:`<h2 style="margin-top:6px">A Força e a Justiça: qual é a 8 e qual é a 11?</h2>
+   <p>Na ordem mais antiga, do Tarô de Marselha, <b>a Justiça é a VIII</b> e <b>a Força é a XI</b>. A Golden Dawn trocou as duas para alinhar as cartas ao zodíaco (a Força com Leão, a Justiça com Libra), e Waite seguiu essa ordem no baralho Rider-Waite-Smith, de 1909. Por isso este guia, como a maioria dos baralhos modernos, traz <b>a Força na posição 8</b> e <b>a Justiça na 11</b>.</p>
+   <p>Muitos tarólogos tratam as duas como intercambiáveis: nenhuma posição é mais "correta", então use a do seu baralho. O baralho Thoth, de Crowley, voltou à ordem antiga (Ajuste VIII, Luxúria XI). As fontes divergem sobre quem propôs a troca primeiro, então a origem exata é contestada.</p>`,
+ triviaMinor:`<h2 style="margin-top:6px">As cartas da corte como uma família</h2>
+   <p>As quatro cartas de pessoa de cada naipe costumam ser lidas como quatro fases da vida, ou como quatro membros de uma família. A leitura mais comum, na nomenclatura Waite-Smith:</p>
+   <ul><li><b>Pajem / Valete / Princesa:</b> a criança (filha ou filho). Curiosa, estudante e mensageira, ainda aprendendo o elemento do naipe.</li>
+    <li><b>Cavaleiro / Príncipe:</b> o jovem adulto (filho). Movido por impulso, em ação, atrás de uma missão, e às vezes impulsivo.</li>
+    <li><b>Rainha:</b> a mãe. Domina o elemento do naipe por dentro: acolhedora, intuitiva, receptiva.</li>
+    <li><b>Rei:</b> o pai. Domina o elemento por fora: autoridade, controle e responsabilidade.</li></ul>
+   <p>Nem todo sistema concorda. O baralho Thoth, de Crowley, renomeia a corte como <b>Cavaleiro, Rainha, Príncipe, Princesa</b> e os associa a <b>pai, mãe, filho, filha</b>; ali, o Cavaleiro é o pai, não o filho. Outros baralhos renomeiam os postos por completo. Não existe um conjunto único de arquétipos "correto", e boa parte dessa leitura vem de comentários modernos, não de um texto primário.</p>`,
+ linksMajor:[["A Força","https://en.wikipedia.org/wiki/Strength_(tarot_card)"],["A Justiça","https://en.wikipedia.org/wiki/Justice_(tarot_card)"]],
+ linksMinor:[["Court Cards in Tarot (Corax)","https://corax.com/tarot/court.html"],["The court cards (Thelemistas)","https://qbl.thelemistas.org/en/Tarot/Court_Cards"]]
+}};
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const root=document.documentElement;
+let LANG="en",ALL={},D,T,SU={},RK={},state={};
+try{const l=localStorage.getItem("tarot-lang");if(l==="pt"||l==="en")LANG=l;const th=localStorage.getItem("tarot-theme");if(th==="dark"||th==="light")root.dataset.theme=th}catch(_){}
+const TABS=["overview","major-description","major-situation","major-archetypes","minor-numbers","minor-situation","visuals"];
+const img=k=>`img/${k}.jpg`;
+const cardName=(r,s)=>`${RK[r.key]} ${T.of} ${SU[s].name}`;
+
+/* ---------- generic: filter + table + detail ---------- */
+function listView(o){
+  const {id,title,lead,items,cols,detail,searchText,filters=[],after=""}=o;
+  const view=document.createElement("div");
+  view.innerHTML=`<h1>${title}</h1><p class="lead">${lead}</p>
+  <section><div class="filters">
+   <label>${T.search}<input type="search" id="${id}-q" placeholder="${T.ph}"></label>
+   ${filters.map(f=>`<label>${f.label}<select id="${id}-${f.key}"><option value="">${T.all}</option>${f.opts.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join("")}</select></label>`).join("")}
+   <button type="button" id="${id}-clr">${T.clear}</button></div>
+   <p class="note" id="${id}-count" aria-live="polite"></p>
+   <div class="split"><div class="tablebox"><table><thead><tr>${cols.map(c=>`<th>${c.h}</th>`).join("")}</tr></thead><tbody id="${id}-rows"></tbody></table></div>
+   <aside class="panel detail" id="${id}-det"></aside></div></section>${after}`;
+  let sel=0;
+  const filt=()=>{const q=$("#"+id+"-q").value.trim().toLowerCase();
+    return items.filter(it=>searchText(it).toLowerCase().includes(q)&&filters.every(f=>{const v=$("#"+id+"-"+f.key).value;return !v||f.test(it,v)}))};
+  const draw=()=>{const r=filt();$("#"+id+"-count").textContent=T.count(r.length,items.length);
+    $("#"+id+"-rows").innerHTML=r.map(it=>`<tr tabindex="0" data-i="${items.indexOf(it)}" aria-selected="${items.indexOf(it)===sel}">${cols.map(c=>`<td class="${c.c||""}">${c.f(it)}</td>`).join("")}</tr>`).join("");
+    if(r.length&&!r.includes(items[sel]))pick(items.indexOf(r[0]));};
+  const pick=i=>{sel=i;$("#"+id+"-det").innerHTML=detail(items[i]);
+    document.querySelectorAll("#"+id+"-rows tr").forEach(tr=>tr.setAttribute("aria-selected",+tr.dataset.i===i));};
+  view.addEventListener("input",e=>{if(e.target.closest(".filters"))draw()});
+  view.addEventListener("click",e=>{const tr=e.target.closest("tbody tr");if(tr)pick(+tr.dataset.i);
+    if(e.target.id===id+"-clr"){view.querySelectorAll(".filters input,.filters select").forEach(x=>x.value="");draw()}});
+  view.addEventListener("keydown",e=>{const tr=e.target.closest?.("tbody tr");if(tr&&e.key==="Enter")pick(+tr.dataset.i)});
+  return {el:view,init(){draw();pick(sel)}};
+}
+const head=m=>`<div class="dhead"><img src="${img("major-"+m.n)}" alt="${esc(T.cardAlt(m.name))}" data-zoom="${img("major-"+m.n)}" data-cap="${m.n} · ${esc(m.name)}"><div><span class="tag w">${m.n}</span><h2 style="margin-top:6px">${esc(m.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(m.kw)}</p></div></div>`;
+const trivia=(html,links)=>`<div class="panel trivia"><span class="tag w">${T.trivia}</span>${html}<p class="note">${T.readMore} ${links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")} ${links===T.linksMajor?T.wiki:""}</p></div>`;
+
+/* ---------- views ---------- */
+const V={};
+V.overview=()=>{
+  const c=D.cover,tabs=c.slice(2,5),arc=c.slice(7,9);
+  const el=document.createElement("div");
+  el.innerHTML=`<h1>${esc(c[0][0])}</h1><p class="lead">${T.ovLead}</p>
+  <section class="grid cols-4">
+   <div class="panel stat"><b>22</b><span>${T.stat[0]}</span></div>
+   <div class="panel stat"><b>56</b><span>${T.stat[1]}</span></div>
+   <div class="panel stat"><b>4</b><span>${T.stat[2]}</span></div>
+   <div class="panel stat"><b>4</b><span>${T.stat[3]}</span></div></section>
+  <section class="grid cols-2">
+   <div class="panel"><h2>${T.tabsH}</h2><div style="margin-top:10px">${tabs.map(t=>`<p style="margin:0 0 10px"><b>${esc(t[0].replace("\n"," / "))}</b><br><span class="muted">${esc(t[1])}</span></p>`).join("")}
+     <p class="note">${T.sections}: ${TABS.slice(1).map(k=>`<a href="#${k}">${T.tabs[k]}</a>`).join(" · ")}</p></div></div>
+   <div class="grid" style="align-content:start">
+    ${arc.map(a=>`<div class="panel"><h2>${esc(a[0])}</h2><p style="margin:8px 0 0">${esc(a[1])}</p></div>`).join("")}
+    <div class="panel" id="draw"></div></div></section>`;
+  return {el,init(){const draw=()=>{const m=D.major[Math.floor(Math.random()*22)];
+    $("#draw").innerHTML=`<h2>${T.draw}</h2><div style="margin-top:12px">${head(m)}<p style="margin:12px 0">${esc(m.sit.challenge)}</p><button class="primary" id="redraw" type="button">${T.again}</button></div>`};
+    draw();el.addEventListener("click",e=>{if(e.target.id==="redraw")draw()})}};
+};
+V["major-description"]=()=>listView({id:"md",title:T.mdTitle,lead:T.mdLead,
+  items:D.major,searchText:m=>m.n+" "+m.name+" "+m.kw+" "+m.desc,
+  cols:[{h:"#",c:"num",f:m=>m.n},{h:T.card,c:"nm",f:m=>esc(m.name)},{h:T.kw,f:m=>esc(m.kw)}],
+  detail:m=>`${head(m)}<dl><dt>${T.desc}</dt><dd>${esc(m.desc)}</dd></dl>`,
+  after:`<div class="panel trivia"><span class="tag w">${T.trivia}</span>${T.triviaMajor}<p class="note">${T.readMore} ${T.linksMajor.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")} ${T.wiki}</p></div>`});
+V["major-situation"]=()=>listView({id:"ms",title:T.msTitle,lead:T.msLead,
+  items:D.major,searchText:m=>m.n+" "+m.name+" "+T.sit.map(s=>m.sit[s[0]]).join(" "),
+  cols:[{h:"#",c:"num",f:m=>m.n},{h:T.card,c:"nm",f:m=>esc(m.name)},{h:T.challenges,f:m=>esc(m.sit.challenge)}],
+  detail:m=>`${head(m)}<dl>${T.sit.map(s=>`<dt>${s[1]}</dt><dd>${esc(m.sit[s[0]])}</dd>`).join("")}</dl>`});
+V["major-archetypes"]=()=>listView({id:"ma",title:T.maTitle,lead:T.maLead,
+  items:D.major,searchText:m=>m.n+" "+m.name+" "+Object.values(m.arch).join(" "),
+  cols:[{h:"#",c:"num",f:m=>m.n},{h:T.card,c:"nm",f:m=>esc(m.name)},{h:T.archetype,f:m=>esc(m.arch.archetype)}],
+  detail:m=>`${head(m)}<dl><dt>${T.archetype}</dt><dd><b>${esc(m.arch.archetype)}</b></dd><dt>${T.task}</dt><dd>${esc(m.arch.task)}</dd><dt>${T.objective}</dt><dd>${esc(m.arch.objective)}</dd><dt>${T.risk}</dt><dd>${esc(m.arch.risk)}</dd><dt>${T.intimate}</dt><dd>${esc(m.arch.intimate)}</dd></dl>`});
+V["minor-numbers"]=()=>{
+  const el=document.createElement("div");
+  el.innerHTML=`<h1>${T.mnTitle}</h1><p class="lead">${T.mnLead}</p>
+  <section><div class="chips" id="ranks"></div><div class="panel" id="gen"></div><div class="grid cols-2" id="suits"></div></section>
+  <div class="panel trivia"><span class="tag w">${T.trivia}</span>${T.triviaMinor}<p class="note">${T.readMore} ${T.linksMinor.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")}</p></div>`;
+  const draw=()=>{const r=D.ranks.find(x=>x.key===(state.rank||"ace"));
+    $("#ranks").innerHTML=D.ranks.map(x=>`<button type="button" data-r="${x.key}" aria-pressed="${x.key===r.key}">${esc(x.rank)}</button>`).join("");
+    $("#gen").innerHTML=`<span class="tag w">${T.generalMeaning}</span><h2 style="margin-top:6px">${esc(r.rank)}: ${esc(r.general.kw)}</h2><p style="margin:8px 0 0;max-width:90ch">${esc(r.general.meaning)}</p>`;
+    $("#suits").innerHTML=D.suits.map((s,i)=>{const x=r.suits[s.key];return `<div class="panel suitcard s${i%2}"><h3><span>${s.emoji} ${esc(s.name)}</span><span class="muted">${esc(s.element)}</span></h3><p><b>${esc(x.kw)}</b></p><p>${esc(x.meaning)}</p>
+      <p><button type="button" data-zoom="${img(s.key+"-"+r.key)}" data-cap="${esc(cardName(r,s.key))}">${T.viewCard}</button></p></div>`}).join("")};
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){state.rank=b.dataset.r;draw()}});
+  return {el,init:draw};
+};
+V["minor-situation"]=()=>listView({id:"mn",title:T.mnsTitle,lead:T.mnsLead,
+  items:D.msit,searchText:m=>cardName(m,m.suit)+" "+m.challenge+" "+m.love+" "+m.money+" "+m.work,
+  filters:[{key:"suit",label:T.suit,opts:D.suits.map(s=>[s.key,`${s.emoji} ${s.name}`]),test:(m,v)=>m.suit===v},
+           {key:"rank",label:T.number,opts:D.ranks.map(r=>[r.key,r.rank]),test:(m,v)=>m.key===v}],
+  cols:[{h:T.card,c:"nm",f:m=>esc(cardName(m,m.suit))},{h:T.suit,f:m=>SU[m.suit].emoji+" "+esc(SU[m.suit].element)},{h:T.challenges,f:m=>esc(m.challenge)}],
+  detail:m=>`<div class="dhead"><img src="${img(m.suit+"-"+m.key)}" alt="${esc(T.cardAlt(cardName(m,m.suit)))}" data-zoom="${img(m.suit+"-"+m.key)}" data-cap="${esc(cardName(m,m.suit))}"><div><span class="tag w">${SU[m.suit].emoji} ${esc(SU[m.suit].name)} / ${esc(SU[m.suit].element)}</span><h2 style="margin-top:6px">${esc(cardName(m,m.suit))}</h2></div></div><dl>${T.sit.map(s=>`<dt>${s[1]}</dt><dd>${esc(m[s[0]])}</dd>`).join("")}</dl>`});
+V.visuals=()=>{
+  const el=document.createElement("div");
+  const fig=(k,cap)=>`<figure><button type="button" data-zoom="${img(k)}" data-cap="${esc(cap)}"><img loading="lazy" src="${img(k)}" alt="${esc(cap)}"></button><figcaption>${esc(cap)}</figcaption></figure>`;
+  el.innerHTML=`<h1>${T.vTitle}</h1><p class="lead">${T.vLead}</p>
+  <section class="gallery"><h2>${T.vMajor}</h2>${D.major.map(m=>fig("major-"+m.n,`${m.n} · ${m.name}`)).join("")}
+  ${D.suits.map(s=>`<h2>${s.emoji} ${T.vSuit(esc(s.name))} <span class="muted">· ${esc(s.element)} · ${esc(s.theme)}</span></h2>${D.ranks.map(r=>fig(s.key+"-"+r.key,cardName(r,s.key))).join("")}`).join("")}</section>`;
+  return {el,init(){}};
+};
+
+/* ---------- shell ---------- */
+function setLang(l){
+  LANG=l;D=ALL[l];T=TXT[l];root.lang=l==="pt"?"pt-BR":"en";document.title=T.title;
+  SU={};D.suits.forEach(s=>SU[s.key]=s);RK={};D.ranks.forEach(r=>RK[r.key]=r.rank);
+  $("#sub").textContent=T.sub;$(".brand").firstChild.textContent=T.brand;
+  $("#tabs").setAttribute("aria-label",T.sections);
+  $("#tabs").innerHTML=TABS.map(k=>`<a href="#${k}">${T.tabs[k]}</a>`).join("");
+  const lb=$("#lang");lb.setAttribute("aria-label",T.langAria);
+  lb.innerHTML=l==="en"?"<b>EN</b> / PT":"EN / <b>PT</b>";
+  $("#theme").setAttribute("aria-label",T.themeAria);paintTheme();
+}
+const paintTheme=()=>{$("#theme").textContent=root.dataset.theme==="dark"?T.light:T.dark};
+function route(){
+  const h=(location.hash||"#overview").slice(1),id=V[h]?h:"overview";
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false"));
+  const v=V[id]();$("#app").replaceChildren(v.el);v.init();
+}
+$("#theme").addEventListener("click",()=>{const n=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=n;paintTheme();try{localStorage.setItem("tarot-theme",n)}catch(_){}});
+$("#lang").addEventListener("click",()=>{const n=LANG==="en"?"pt":"en";try{localStorage.setItem("tarot-lang",n)}catch(_){}setLang(n);route()});
+const zoom=$("#zoom");
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");
+  if(z){zoom.querySelector("img").src=z.dataset.zoom;zoom.querySelector("img").alt=z.dataset.cap;zoom.querySelector("p").textContent=z.dataset.cap;zoom.showModal();return}
+  if(e.target===zoom)zoom.close()});
+window.addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+Promise.all(["data.json","data.pt.json"].map(f=>fetch(f).then(r=>r.json()))).then(([en,pt])=>{ALL={en,pt};setLang(LANG);route()})
+ .catch(()=>{$("#app").textContent=TXT.en.loadErr});
+</script>
+</body></html>
